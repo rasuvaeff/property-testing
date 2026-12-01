@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- Restore the build with current Psalm 7: retain runtime command checks while
+  making their untyped input explicit, identify `PROPERTY_DB` as trusted process
+  configuration, and report the deliberate MT19937/SHA-1 compatibility choices
+  as informational findings for their exact files.
+- Run mutation testing with uncovered code, keeping the existing 90% minimum.
+  Exclude only parameter-default signature lines and visibility mutations as in
+  the successor packages; cover the verbose event trace directly.
+
 - Freeze this package. `2.8.1` was the last functional release; the package is
   marked `abandoned` in favour of `rasuvaeff/property-testing-testo`, and only
   security fixes will follow. Development continues in

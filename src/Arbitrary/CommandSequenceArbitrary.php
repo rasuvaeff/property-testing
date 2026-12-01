@@ -101,6 +101,7 @@ final readonly class CommandSequenceArbitrary implements ArbitraryInterface
                 break;
             }
 
+            /** @var mixed $command */
             $command = $picked->value;
             \assert($command instanceof Command);
 
@@ -136,6 +137,8 @@ final readonly class CommandSequenceArbitrary implements ArbitraryInterface
 
         for ($attempt = 0; $attempt < self::MAX_PICK_ATTEMPTS; ++$attempt) {
             $candidate = $this->commandGenerators[$random->int(0, $lastIndex)]->generate($random);
+            // Generic annotations do not validate values supplied by callers.
+            /** @var mixed $command */
             $command = $candidate->value;
 
             if (!$command instanceof Command) {
@@ -163,6 +166,7 @@ final readonly class CommandSequenceArbitrary implements ArbitraryInterface
     {
         $sequence = new CommandSequence($this->initialModel, array_map(
             static function (Shrinkable $command): Command {
+                /** @var mixed $value */
                 $value = $command->value;
                 \assert($value instanceof Command);
 

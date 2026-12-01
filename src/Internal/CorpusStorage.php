@@ -61,6 +61,13 @@ final readonly class CorpusStorage implements Corpus
      */
     public static function fromEnv(): ?self
     {
+        // PROPERTY_DB is trusted process configuration, not request input.
+        /**
+         * @psalm-taint-escape file
+         * @psalm-taint-escape ssrf
+         * @psalm-taint-escape url_component
+         * @psalm-taint-escape url_path
+         */
         $directory = getenv('PROPERTY_DB');
 
         if ($directory === false || $directory === '') {
