@@ -8,8 +8,18 @@
         "summary": "build/infection-summary.log"
     },
     "testFramework": "testo",
+    "testFrameworkOptions": "--suite=Unit",
     "minMsi": 90,
     "mutators": {
-        "@default": true
+        "@default": true,
+        // pcov has no opcode on parameter defaults. The same two patterns are
+        // used in property-testing-core/openapi; body statements cannot match.
+        "global-ignoreSourceCodeByRegex": [
+            "(?:(?:private|protected|public|readonly)\\s+)*\\??[A-Za-z_\\\\][\\w\\\\|]*\\s+\\$\\w+\\s*=\\s*[^,;]+,",
+            "(?:(?:public|private|protected)\\s+)?(?:static\\s+)?function\\s+\\w+\\(.*\\$\\w+\\s*=.*\\)(?:\\s*:\\s*[^{;]+)?"
+        ],
+        // Visibility changes on signature lines have no executable opcode.
+        "PublicVisibility": false,
+        "ProtectedVisibility": false
     }
 }

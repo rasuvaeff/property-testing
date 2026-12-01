@@ -10,4 +10,20 @@
             <directory name="vendor"/>
         </ignoreFiles>
     </projectFiles>
+    <issueHandlers>
+        <!-- Deterministic MT19937 is required to replay counterexample seeds.
+             It does not generate credentials; preserve the sequence contract. -->
+        <WeakRandom>
+            <errorLevel type="info">
+                <file name="src/Random.php"/>
+            </errorLevel>
+        </WeakRandom>
+        <!-- SHA-1 is a corpus filename, not a security boundary. Changing the
+             digest would orphan the recorded failures of the frozen package. -->
+        <WeakHash>
+            <errorLevel type="info">
+                <file name="src/Internal/CorpusStorage.php"/>
+            </errorLevel>
+        </WeakHash>
+    </issueHandlers>
 </psalm>
