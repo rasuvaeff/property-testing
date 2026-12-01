@@ -38,7 +38,7 @@
         "rector/rector": "^2.4",
         "roave/backward-compatibility-check": "^8.0",
         "testo/bridge-infection": "^0.1.6",
-        "vimeo/psalm": "^7.0"
+        "vimeo/psalm": "^7.24"
     },
     "autoload": {
         "psr-4": {

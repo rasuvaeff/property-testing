@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- Require Psalm 7.24 or newer: the configuration uses diagnostic names absent
+  from the 7.0 schema, which otherwise breaks the prefer-lowest build.
 - Restore the build with current Psalm 7: retain runtime command checks while
   making their untyped input explicit, identify `PROPERTY_DB` as trusted process
   configuration, and report the deliberate MT19937/SHA-1 compatibility choices
