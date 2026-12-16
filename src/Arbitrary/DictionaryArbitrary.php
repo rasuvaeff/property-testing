@@ -117,6 +117,13 @@ final readonly class DictionaryArbitrary implements ArbitraryInterface
      */
     private function tree(array $entries): Shrinkable
     {
+        /**
+         * array_map() preserves the keys of a single input array, so the value
+         * map is keyed by the very same TKey; psalm's stub widens them to
+         * array-key, which breaks the TKey/TValue template inference here.
+         *
+         * @var array<TKey, TValue> $value
+         */
         $value = array_map(static fn(Shrinkable $entry): mixed => $entry->value, $entries);
 
         return Shrinkable::of($value, function () use ($entries): \Generator {

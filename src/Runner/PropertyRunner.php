@@ -620,6 +620,12 @@ final readonly class PropertyRunner
                         continue;
                     }
 
+                    /**
+                     * Replacing the draw at one of the tape's own keys keeps
+                     * the sequential keys intact, so the result stays a list.
+                     *
+                     * @var list<Shrinkable> $trialTape
+                     */
                     $trialTape = array_replace($currentTape, [$position => $candidate]);
                     [$outcome, $recorded] = $this->trial($executor, $current, $trialTape, $random);
                     ++$trials;

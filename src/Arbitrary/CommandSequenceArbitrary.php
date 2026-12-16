@@ -197,7 +197,14 @@ final readonly class CommandSequenceArbitrary implements ArbitraryInterface
             // 2. Then simplify each command through its own tree, length fixed.
             foreach ($commands as $index => $command) {
                 foreach ($command->shrinks() as $smaller) {
-                    yield $this->tree(array_replace($commands, [$index => $smaller]));
+                    /**
+                     * Replacing the command at one of the list's own keys keeps
+                     * the sequential keys intact, so the result stays a list.
+                     *
+                     * @var list<Shrinkable<Command>> $replaced
+                     */
+                    $replaced = array_replace($commands, [$index => $smaller]);
+                    yield $this->tree($replaced);
                 }
             }
         });
