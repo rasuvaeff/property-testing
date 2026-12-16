@@ -93,7 +93,14 @@ final readonly class ArrayArbitrary implements ArbitraryInterface
             //    keeping the array length fixed.
             foreach ($elements as $index => $element) {
                 foreach ($element->shrinks() as $smaller) {
-                    yield $this->tree(array_replace($elements, [$index => $smaller]));
+                    /**
+                     * Replacing the element at one of the list's own keys keeps
+                     * the sequential keys intact, so the result stays a list.
+                     *
+                     * @var list<Shrinkable<TElement>> $replaced
+                     */
+                    $replaced = array_replace($elements, [$index => $smaller]);
+                    yield $this->tree($replaced);
                 }
             }
         });
