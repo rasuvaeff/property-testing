@@ -45,7 +45,7 @@ For Testo users the whole migration is one command:
 
 ```bash
 composer remove --dev rasuvaeff/property-testing
-composer require --dev "rasuvaeff/property-testing-testo:^0.1" -W
+composer require --dev "rasuvaeff/property-testing-testo:^1.0" -W
 ```
 
 `composer remove` first is mandatory: core declares
@@ -53,7 +53,7 @@ composer require --dev "rasuvaeff/property-testing-testo:^0.1" -W
 classes in the `Rasuvaeff\PropertyTesting` namespace, so a mixed install is
 deliberately unsolvable rather than silently duplicated on the autoloader.
 `-W` lets Composer raise `testo/testo` to the version the adapter requires
-(`^0.10.39 || ^1.0`).
+(`^0.10.39`).
 
 Everything that survives the move unchanged:
 

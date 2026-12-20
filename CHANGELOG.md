@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+- Docs: the migration command pointed at `property-testing-testo:^0.1`, the day-of-split release; it now names `^1.0`.
+
 - Require Psalm 7.24 or newer: the configuration uses diagnostic names absent
   from the 7.0 schema, which otherwise breaks the prefer-lowest build.
 - Restore the build with current Psalm 7: retain runtime command checks while
