@@ -61,7 +61,15 @@ final readonly class TupleArbitrary implements ArbitraryInterface
             // time through its own tree, keeping the others as-is.
             foreach ($components as $index => $component) {
                 foreach ($component->shrinks() as $smaller) {
-                    yield $this->tree(array_replace($components, [$index => $smaller]));
+                    /**
+                     * Replacing the component at one of the list's own keys
+                     * keeps the sequential keys intact, so the result stays a
+                     * list.
+                     *
+                     * @var list<Shrinkable<mixed>> $replaced
+                     */
+                    $replaced = array_replace($components, [$index => $smaller]);
+                    yield $this->tree($replaced);
                 }
             }
         });
