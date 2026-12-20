@@ -53,7 +53,7 @@ composer require --dev "rasuvaeff/property-testing-testo:^1.0" -W
 classes in the `Rasuvaeff\PropertyTesting` namespace, so a mixed install is
 deliberately unsolvable rather than silently duplicated on the autoloader.
 `-W` lets Composer raise `testo/testo` to the version the adapter requires
-(`^0.10.39`).
+(`^0.10.39`; Testo has no 1.x release yet).
 
 Everything that survives the move unchanged:
 
