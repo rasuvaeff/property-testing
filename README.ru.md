@@ -53,7 +53,7 @@ composer require --dev "rasuvaeff/property-testing-testo:^1.0" -W
 поставляют классы в неймспейс `Rasuvaeff\PropertyTesting`. Смешанная установка
 намеренно нерешаема, а не молча даёт дубли классов в autoload. `-W` разрешает
 composer'у поднять `testo/testo` до версии, которую требует адаптер
-(`^0.10.39`; Testo has no 1.x release yet).
+(`^0.10.39`; релиза Testo 1.x пока нет).
 
 Что переезжает без изменений:
 
