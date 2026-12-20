@@ -18,7 +18,7 @@ they are mapped in the family's `MIGRATION.md`.) Migration for a Testo project
 
 ```
 composer remove --dev rasuvaeff/property-testing
-composer require --dev "rasuvaeff/property-testing-testo:^0.1" -W
+composer require --dev "rasuvaeff/property-testing-testo:^1.0" -W
 ```
 
 `remove` first is mandatory — core declares `conflict` on this package because

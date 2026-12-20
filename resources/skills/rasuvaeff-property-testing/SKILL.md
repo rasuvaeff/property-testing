@@ -32,7 +32,7 @@ Everything below applies verbatim to `-testo`: the FQCNs, the
 variables did not change in the split. In a project that already has this
 package installed, the whole migration is
 `composer remove --dev rasuvaeff/property-testing && composer require --dev
-"rasuvaeff/property-testing-testo:^0.1" -W` with no PHP edits — `remove` first,
+"rasuvaeff/property-testing-testo:^1.0" -W` with no PHP edits — `remove` first,
 because core declares a `conflict` on this package (shared namespace).
 
 ## Safety rules — verify these on every change

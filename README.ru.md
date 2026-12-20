@@ -45,7 +45,7 @@ Property-based тестирование для PHP 8.3–8.5, реализова
 
 ```bash
 composer remove --dev rasuvaeff/property-testing
-composer require --dev "rasuvaeff/property-testing-testo:^0.1" -W
+composer require --dev "rasuvaeff/property-testing-testo:^1.0" -W
 ```
 
 Сначала `composer remove` — обязательно: core объявляет
@@ -53,7 +53,7 @@ composer require --dev "rasuvaeff/property-testing-testo:^0.1" -W
 поставляют классы в неймспейс `Rasuvaeff\PropertyTesting`. Смешанная установка
 намеренно нерешаема, а не молча даёт дубли классов в autoload. `-W` разрешает
 composer'у поднять `testo/testo` до версии, которую требует адаптер
-(`^0.10.39 || ^1.0`).
+(`^0.10.39`; релиза Testo 1.x пока нет).
 
 Что переезжает без изменений:
 
